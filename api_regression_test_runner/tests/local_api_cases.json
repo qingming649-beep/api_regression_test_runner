@@ -1,0 +1,199 @@
+{
+  "global": {
+    "base_url": "${MOCK_SERVER_URL}",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "test_cases": [
+    {
+      "name": "获取所有用户列表",
+      "description": "测试 GET /users 接口，应该返回3个用户",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users",
+      "expected_status": 200,
+      "expected_fields": {
+        "0.id": 1,
+        "0.name": "Alice Chen",
+        "0.email": "alice@example.com",
+        "1.role": "user"
+      },
+      "assertions": [
+        {
+          "type": "type",
+          "field": "",
+          "expected": "array"
+        },
+        {
+          "type": "response_time_less_than",
+          "expected": 5000
+        }
+      ]
+    },
+    {
+      "name": "按role过滤用户",
+      "description": "测试 ?role=admin 参数过滤",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users",
+      "params": {
+        "role": "admin"
+      },
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "equals",
+          "field": "0.role",
+          "expected": "admin"
+        }
+      ]
+    },
+    {
+      "name": "根据ID获取单个用户",
+      "description": "测试 GET /users/2",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/2",
+      "expected_status": 200,
+      "expected_fields": {
+        "id": 2,
+        "name": "Bob Wang",
+        "active": true
+      }
+    },
+    {
+      "name": "获取不存在的用户",
+      "description": "测试 GET /users/999 应该返回404",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/999",
+      "expected_status": 404,
+      "expected_fields": {
+        "error": "Not Found"
+      }
+    },
+    {
+      "name": "创建新帖子",
+      "description": "测试 POST /posts 创建数据",
+      "method": "POST",
+      "url": "${MOCK_SERVER_URL}/posts",
+      "body": {
+        "title": "Mock Test Post",
+        "content": "This is a test from mock server",
+        "author": 1
+      },
+      "expected_status": 201,
+      "expected_fields": {
+        "id": "$number",
+        "title": "Mock Test Post"
+      }
+    },
+    {
+      "name": "创建帖子缺少标题",
+      "description": "测试 POST 缺少必填字段应该返回400",
+      "method": "POST",
+      "url": "${MOCK_SERVER_URL}/posts",
+      "body": {
+        "content": "No title here",
+        "author": 1
+      },
+      "expected_status": 400,
+      "expected_fields": {
+        "error": "Bad Request"
+      }
+    },
+    {
+      "name": "健康检查接口",
+      "description": "测试 GET /health",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/health",
+      "expected_status": 200,
+      "expected_fields": {
+        "status": "healthy",
+        "database": "connected"
+      }
+    },
+    {
+      "name": "状态接口无Token",
+      "description": "测试 GET /status 无认证应该返回401",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/status",
+      "expected_status": 401
+    },
+    {
+      "name": "状态接口有效Token",
+      "description": "测试 GET /status 带有效Token",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/status",
+      "headers": {
+        "Authorization": "Bearer valid-token"
+      },
+      "expected_status": 200,
+      "expected_fields": {
+        "status": "ok",
+        "user.role": "admin"
+      }
+    },
+    {
+      "name": "登录成功",
+      "description": "测试 POST /login 正确的凭据",
+      "method": "POST",
+      "url": "${MOCK_SERVER_URL}/login",
+      "body": {
+        "username": "admin",
+        "password": "secret"
+      },
+      "expected_status": 200,
+      "expected_fields": {
+        "success": true,
+        "token": "valid-token"
+      }
+    },
+    {
+      "name": "登录失败",
+      "description": "测试 POST /login 错误的凭据",
+      "method": "POST",
+      "url": "${MOCK_SERVER_URL}/login",
+      "body": {
+        "username": "wrong",
+        "password": "wrong"
+      },
+      "expected_status": 401,
+      "expected_fields": {
+        "success": false
+      }
+    },
+    {
+      "name": "验证响应时间",
+      "description": "测试延迟接口响应时间断言",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/delay",
+      "params": {
+        "ms": "100"
+      },
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "response_time_less_than",
+          "expected": 1000
+        },
+        {
+          "type": "contains",
+          "field": "message",
+          "expected": "delay"
+        }
+      ]
+    },
+    {
+      "name": "测试400错误",
+      "description": "访问 /error/400",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/error/400",
+      "expected_status": 400
+    },
+    {
+      "name": "测试500错误",
+      "description": "访问 /error/500",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/error/500",
+      "expected_status": 500
+    }
+  ]
+}

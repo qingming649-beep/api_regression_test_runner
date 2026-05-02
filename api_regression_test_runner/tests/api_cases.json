@@ -1,0 +1,109 @@
+{
+  "global": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${API_TOKEN}"
+    }
+  },
+  "test_cases": [
+    {
+      "name": "获取公开接口数据",
+      "description": "测试公开的GET接口",
+      "method": "GET",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "expected_status": 200,
+      "expected_fields": {
+        "userId": 1,
+        "id": 1,
+        "title": "$not_null",
+        "body": "$not_empty"
+      }
+    },
+    {
+      "name": "获取用户列表",
+      "description": "测试获取用户列表接口",
+      "method": "GET",
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "params": {
+        "_limit": "3"
+      },
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "type",
+          "field": "",
+          "expected": "array"
+        },
+        {
+          "type": "response_time_less_than",
+          "expected": 5000
+        }
+      ]
+    },
+    {
+      "name": "创建新帖子",
+      "description": "测试POST接口创建数据",
+      "method": "POST",
+      "url": "https://jsonplaceholder.typicode.com/posts",
+      "body": {
+        "title": "测试标题",
+        "body": "测试内容",
+        "userId": 1
+      },
+      "expected_status": 201,
+      "expected_fields": {
+        "id": "$number",
+        "title": {
+          "type": "equals",
+          "value": "测试标题"
+        }
+      }
+    },
+    {
+      "name": "更新帖子",
+      "description": "测试PUT接口更新数据",
+      "method": "PUT",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "body": {
+        "id": 1,
+        "title": "更新后的标题",
+        "body": "更新后的内容",
+        "userId": 1
+      },
+      "expected_status": 200,
+      "expected_fields": {
+        "id": 1
+      },
+      "assertions": [
+        {
+          "type": "contains",
+          "field": "title",
+          "expected": "更新"
+        }
+      ]
+    },
+    {
+      "name": "删除帖子",
+      "description": "测试DELETE接口",
+      "method": "DELETE",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "expected_status": 200
+    },
+    {
+      "name": "测试响应时间",
+      "description": "测试接口响应时间",
+      "method": "GET",
+      "url": "https://jsonplaceholder.typicode.com/comments",
+      "params": {
+        "postId": "1"
+      },
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "response_time_less_than",
+          "expected": 10000
+        }
+      ]
+    }
+  ]
+}

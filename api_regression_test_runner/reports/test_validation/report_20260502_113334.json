@@ -1,0 +1,389 @@
+{
+  "summary": {
+    "total_tests": 8,
+    "passed_tests": 2,
+    "failed_tests": 6,
+    "success_rate": 25.0,
+    "execution_time_seconds": 2.57,
+    "avg_response_time_ms": 321.46,
+    "max_response_time_ms": 2063.09,
+    "min_response_time_ms": 1.0
+  },
+  "start_time": "2026-05-02T11:33:31.698180",
+  "end_time": "2026-05-02T11:33:34.270567",
+  "generated_at": "2026-05-02T11:33:34.270597",
+  "test_results": [
+    {
+      "test_number": 1,
+      "test_case": {
+        "name": "应该通过的测试1",
+        "method": "GET",
+        "url": "http://localhost:8080/health",
+        "expected_status": 200,
+        "expected_fields": {
+          "status": "healthy"
+        }
+      },
+      "passed": true,
+      "response_time": 2063.09,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": true,
+          "message": "字段 'status' 校验: 通过",
+          "actual": "healthy",
+          "expected": "healthy"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "92",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "status": "healthy",
+        "database": "connected",
+        "cache": "connected",
+        "uptime_seconds": 3600
+      },
+      "raw_response": "{\"status\": \"healthy\", \"database\": \"connected\", \"cache\": \"connected\", \"uptime_seconds\": 3600}"
+    },
+    {
+      "test_number": 2,
+      "test_case": {
+        "name": "应该通过的测试2",
+        "method": "GET",
+        "url": "http://localhost:8080/users/1",
+        "expected_status": 200,
+        "expected_fields": {
+          "name": "Alice Chen"
+        }
+      },
+      "passed": true,
+      "response_time": 1.28,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": true,
+          "message": "字段 'name' 校验: 通过",
+          "actual": "Alice Chen",
+          "expected": "Alice Chen"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "94",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "id": 1,
+        "name": "Alice Chen",
+        "email": "alice@example.com",
+        "role": "admin",
+        "active": true
+      },
+      "raw_response": "{\"id\": 1, \"name\": \"Alice Chen\", \"email\": \"alice@example.com\", \"role\": \"admin\", \"active\": true}"
+    },
+    {
+      "test_number": 3,
+      "test_case": {
+        "name": "状态码断言失败 - 期望200实际404",
+        "method": "GET",
+        "url": "http://localhost:8080/users/999",
+        "expected_status": 200
+      },
+      "passed": false,
+      "response_time": 1.12,
+      "status_code": 404,
+      "assertions": [
+        {
+          "passed": false,
+          "message": "状态码校验: 失败",
+          "actual": 404,
+          "expected": 200
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "55",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "error": "Not Found",
+        "message": "User 999 not found"
+      },
+      "raw_response": "{\"error\": \"Not Found\", \"message\": \"User 999 not found\"}"
+    },
+    {
+      "test_number": 4,
+      "test_case": {
+        "name": "字段值断言失败 - 用户名错误",
+        "method": "GET",
+        "url": "http://localhost:8080/users/1",
+        "expected_status": 200,
+        "expected_fields": {
+          "name": "Wrong Name"
+        }
+      },
+      "passed": false,
+      "response_time": 1.0,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": false,
+          "message": "字段 'name' 校验: 失败",
+          "actual": "Alice Chen",
+          "expected": "Wrong Name"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "94",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "id": 1,
+        "name": "Alice Chen",
+        "email": "alice@example.com",
+        "role": "admin",
+        "active": true
+      },
+      "raw_response": "{\"id\": 1, \"name\": \"Alice Chen\", \"email\": \"alice@example.com\", \"role\": \"admin\", \"active\": true}"
+    },
+    {
+      "test_number": 5,
+      "test_case": {
+        "name": "字段存在断言失败 - 不存在的字段",
+        "method": "GET",
+        "url": "http://localhost:8080/users/1",
+        "expected_status": 200,
+        "expected_fields": {
+          "non_existent_field": "$not_null"
+        }
+      },
+      "passed": false,
+      "response_time": 1.26,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": false,
+          "message": "字段 'non_existent_field' 校验: 失败",
+          "actual": null,
+          "expected": "$not_null"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "94",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "id": 1,
+        "name": "Alice Chen",
+        "email": "alice@example.com",
+        "role": "admin",
+        "active": true
+      },
+      "raw_response": "{\"id\": 1, \"name\": \"Alice Chen\", \"email\": \"alice@example.com\", \"role\": \"admin\", \"active\": true}"
+    },
+    {
+      "test_number": 6,
+      "test_case": {
+        "name": "类型断言失败 - 期望数组实际对象",
+        "method": "GET",
+        "url": "http://localhost:8080/users/1",
+        "expected_status": 200,
+        "assertions": [
+          {
+            "type": "type",
+            "field": "",
+            "expected": "array"
+          }
+        ]
+      },
+      "passed": false,
+      "response_time": 1.12,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": false,
+          "message": "断言 '' 类型为 'array': 失败",
+          "actual": {
+            "id": 1,
+            "name": "Alice Chen",
+            "email": "alice@example.com",
+            "role": "admin",
+            "active": true
+          },
+          "expected": "array"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "94",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "id": 1,
+        "name": "Alice Chen",
+        "email": "alice@example.com",
+        "role": "admin",
+        "active": true
+      },
+      "raw_response": "{\"id\": 1, \"name\": \"Alice Chen\", \"email\": \"alice@example.com\", \"role\": \"admin\", \"active\": true}"
+    },
+    {
+      "test_number": 7,
+      "test_case": {
+        "name": "包含断言失败 - 字符串不包含",
+        "method": "GET",
+        "url": "http://localhost:8080/users/1",
+        "expected_status": 200,
+        "assertions": [
+          {
+            "type": "contains",
+            "field": "name",
+            "expected": "XYZ123"
+          }
+        ]
+      },
+      "passed": false,
+      "response_time": 1.09,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": false,
+          "message": "断言 'name' 包含 'XYZ123': 失败",
+          "actual": "Alice Chen",
+          "expected": "XYZ123"
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:33 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "94",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "id": 1,
+        "name": "Alice Chen",
+        "email": "alice@example.com",
+        "role": "admin",
+        "active": true
+      },
+      "raw_response": "{\"id\": 1, \"name\": \"Alice Chen\", \"email\": \"alice@example.com\", \"role\": \"admin\", \"active\": true}"
+    },
+    {
+      "test_number": 8,
+      "test_case": {
+        "name": "响应时间断言失败 - 实际超过限制",
+        "method": "GET",
+        "url": "http://localhost:8080/delay",
+        "params": {
+          "ms": "500"
+        },
+        "expected_status": 200,
+        "assertions": [
+          {
+            "type": "response_time_less_than",
+            "expected": 10
+          }
+        ]
+      },
+      "passed": false,
+      "response_time": 501.73,
+      "status_code": 200,
+      "assertions": [
+        {
+          "passed": true,
+          "message": "状态码校验: 通过",
+          "actual": 200,
+          "expected": 200
+        },
+        {
+          "passed": false,
+          "message": "断言响应时间小于 10ms: 失败",
+          "actual": 501.73,
+          "expected": 10
+        }
+      ],
+      "response_headers": {
+        "Server": "BaseHTTP/0.6 Python/3.13.7",
+        "Date": "Sat, 02 May 2026 03:33:34 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "52",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization"
+      },
+      "response_body": {
+        "delay_ms": 500,
+        "message": "Response after delay"
+      },
+      "raw_response": "{\"delay_ms\": 500, \"message\": \"Response after delay\"}"
+    }
+  ]
+}

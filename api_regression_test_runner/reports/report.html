@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 回归测试报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f5f7fa; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 20px; }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header-info { display: flex; gap: 30px; font-size: 14px; opacity: 0.9; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .summary-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .summary-card .label { font-size: 14px; color: #666; margin-bottom: 8px; }
+        .summary-card .value { font-size: 28px; font-weight: bold; }
+        .value.passed { color: #28a745; }
+        .value.failed { color: #dc3545; }
+        .value.total { color: #667eea; }
+        .status-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .status-badge.success { background: #d4edda; color: #155724; }
+        .status-badge.failed { background: #f8d7da; color: #721c24; }
+        .test-results { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .test-results h2 { font-size: 20px; margin-bottom: 20px; color: #333; }
+        .test-item { border: 1px solid #e9ecef; border-radius: 8px; margin-bottom: 15px; overflow: hidden; }
+        .test-item.passed { border-left: 4px solid #28a745; }
+        .test-item.failed { border-left: 4px solid #dc3545; }
+        .test-header { padding: 15px 20px; background: #f8f9fa; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .test-header:hover { background: #e9ecef; }
+        .test-title { display: flex; align-items: center; gap: 15px; }
+        .test-name { font-weight: 600; font-size: 15px; }
+        .test-meta { font-size: 12px; color: #666; margin-top: 5px; }
+        .test-status { display: flex; align-items: center; gap: 15px; }
+        .method-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; }
+        .method-GET { background: #17a2b8; }
+        .method-POST { background: #28a745; }
+        .method-PUT { background: #ffc107; color: #333; }
+        .method-DELETE { background: #dc3545; }
+        .method-PATCH { background: #6f42c1; }
+        .test-body { padding: 20px; display: none; }
+        .test-body.expanded { display: block; }
+        .section { margin-bottom: 20px; }
+        .section h4 { font-size: 14px; color: #333; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #e9ecef; }
+        .assertion-list { list-style: none; }
+        .assertion-item { padding: 10px 15px; border-radius: 4px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .assertion-item.passed { background: #d4edda; color: #155724; }
+        .assertion-item.failed { background: #f8d7da; color: #721c24; }
+        .icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 50%; }
+        .icon.passed { background: #28a745; color: white; }
+        .icon.failed { background: #dc3545; color: white; }
+        .code-block { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; padding: 15px; font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+        .toggle-icon { transition: transform 0.3s; }
+        .toggle-icon.rotated { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>API 回归测试报告</h1>
+            <div class="header-info">
+                <span>生成时间: 2026-05-02T11:23:30.809660</span>
+                <span>执行耗时: 2.73s</span>
+                <span class="status-badge success">全部通过</span>
+            </div>
+        </div>
+        
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="label">总用例数</div>
+                <div class="value total">6</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">通过用例</div>
+                <div class="value passed">6</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">失败用例</div>
+                <div class="value failed">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">成功率</div>
+                <div class="value" style="color: #28a745">100.0%</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">平均响应时间</div>
+                <div class="value total">454.06ms</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">最大/最小响应时间</div>
+                <div class="value total">1388.34ms / 246.16ms</div>
+            </div>
+        </div>
+        
+        <div class="test-results">
+            <h2>测试详情</h2>
+            
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-GET">GET</span>
+                        <div>
+                            <div class="test-name">获取公开接口数据</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/posts/1 | 状态码: 200 | 响应时间: 1388.34ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'userId' 校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'id' 校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'title' 校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'body' 校验: 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "GET",
+  "URL": "https://jsonplaceholder.typicode.com/posts/1"
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 200,
+  "Response Time": "1388.34ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:29 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "Cache-Control": "max-age=43200",
+    "etag": "W/\"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU\"",
+    "expires": "-1",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=XZi8Q7f4UYJaCGffeI9y0Iz6Av0Fqct3blDaY9NkoXU%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1776218441\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=XZi8Q7f4UYJaCGffeI9y0Iz6Av0Fqct3blDaY9NkoXU%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1776218441\"",
+    "Server": "cloudflare",
+    "vary": "Origin, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "999",
+    "x-ratelimit-reset": "1776218494",
+    "Age": "4855",
+    "cf-cache-status": "HIT",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "9f53e855de0ea694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "Body": {
+    "userId": 1,
+    "id": 1,
+    "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+    "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+  }
+}</div>
+        </div>
+                </div>
+            </div>
+
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-GET">GET</span>
+                        <div>
+                            <div class="test-name">获取用户列表</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/users | 状态码: 200 | 响应时间: 265.16ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>断言 '' 类型为 'array': 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>断言响应时间小于 5000ms: 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "GET",
+  "URL": "https://jsonplaceholder.typicode.com/users",
+  "Params": {
+    "_limit": "3"
+  }
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 200,
+  "Response Time": "265.16ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:29 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "695",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "X-Total-Count",
+    "Cache-Control": "no-cache",
+    "Content-Encoding": "gzip",
+    "etag": "W/\"694-8+d289zNpoAf5hmDi59jiXcUNHQ\"",
+    "expires": "-1",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=67gO%2FjLiYHfd78R76Ej%2BziLoD3cZoIEs3VoRLW%2Ba2hQ%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1777692209\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=67gO%2FjLiYHfd78R76Ej%2BziLoD3cZoIEs3VoRLW%2Ba2hQ%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1777692209\"",
+    "Server": "cloudflare",
+    "vary": "Origin, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "999",
+    "x-ratelimit-reset": "1777692246",
+    "x-total-count": "10",
+    "cf-cache-status": "BYPASS",
+    "CF-RAY": "9f53e8575a4fa694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "Body": [
+    {
+      "id": 1,
+      "name": "Leanne Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz",
+      "address": {
+        "street": "Kulas Light",
+        "suite": "Apt. 556",
+        "city": "Gwenborough",
+        "zipcode": "92998-3874",
+        "geo": {
+          "lat": "-37.3159",
+          "lng": "81.1496"
+        }
+      },
+      "phone": "1-770-736-8031 x56442",
+      "website": "hildegard.org",
+      "company": {
+        "name": "Romaguera-Crona",
+        "catchPhrase": "Multi-layered client-server neural-net",
+        "bs": "harness real-time e-markets"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Ervin Howell",
+      "username": "Antonette",
+      "email": "Shanna@melissa.tv",
+      "address": {
+        "street": "Victor Plains",
+        "suite": "Suite 879",
+        "city": "Wisokyburgh",
+        "zipcode": "90566-7771",
+        "geo": {
+          "lat": "-43.9509",
+          "lng": "-34.4618"
+        }
+      },
+      "phone": "010-692-6593 x09125",
+      "website": "anastasia.net",
+      "company": {
+        "name": "Deckow-Crist",
+        "catchPhrase": "Proactive didactic contingency",
+        "bs": "synergize scalable supply-chains"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Clementine Bauch",
+      "username": "Samantha",
+      "email": "Nathan@yesenia.net",
+      "address": {
+        "street": "Douglas Extension",
+        "suite": "Suite 847",
+        "city": "McKenziehaven",
+        "zipcode": "59590-4157",
+        "geo": {
+          "lat": "-68.6102",
+          "lng": "-47.0653"
+        }
+      },
+      "phone": "1-463-123-4447",
+      "website": "ramiro.info",
+      "company": {
+        "name": "Romaguera-Jacobson",
+        "catchPhrase": "Face to face bifurcated interface",
+        "bs": "e-enable strategic applications"
+      }
+    }
+  ]
+}</div>
+        </div>
+                </div>
+            </div>
+
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-POST">POST</span>
+                        <div>
+                            <div class="test-name">创建新帖子</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/posts | 状态码: 201 | 响应时间: 293.71ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'id' 校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'title' 等于校验: 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "POST",
+  "URL": "https://jsonplaceholder.typicode.com/posts",
+  "Body": {
+    "title": "测试标题",
+    "body": "测试内容",
+    "userId": 1
+  }
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 201,
+  "Response Time": "293.71ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:30 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "83",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "access-control-expose-headers": "Location",
+    "Cache-Control": "no-cache",
+    "etag": "W/\"53-M/H07fmm3MPyba1VwE0ks32+sFY\"",
+    "expires": "-1",
+    "location": "https://jsonplaceholder.typicode.com/posts/101",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1777692210\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1777692210\"",
+    "Server": "cloudflare",
+    "vary": "Origin, X-HTTP-Method-Override, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "998",
+    "x-ratelimit-reset": "1777692246",
+    "cf-cache-status": "DYNAMIC",
+    "CF-RAY": "9f53e8590e4fa694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "Body": {
+    "title": "测试标题",
+    "body": "测试内容",
+    "userId": 1,
+    "id": 101
+  }
+}</div>
+        </div>
+                </div>
+            </div>
+
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-PUT">PUT</span>
+                        <div>
+                            <div class="test-name">更新帖子</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/posts/1 | 状态码: 200 | 响应时间: 264.94ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>字段 'id' 校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>断言 'title' 包含 '更新': 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "PUT",
+  "URL": "https://jsonplaceholder.typicode.com/posts/1",
+  "Body": {
+    "id": 1,
+    "title": "更新后的标题",
+    "body": "更新后的内容",
+    "userId": 1
+  }
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 200,
+  "Response Time": "264.94ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:30 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "Cache-Control": "no-cache",
+    "etag": "W/\"5d-H3NcYaCr7IOFfZAmkPvFEJj0/1I\"",
+    "expires": "-1",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1777692210\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1777692210\"",
+    "Server": "cloudflare",
+    "vary": "Origin, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "997",
+    "x-ratelimit-reset": "1777692246",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "9f53e85adaffa694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "Body": {
+    "id": 1,
+    "title": "更新后的标题",
+    "body": "更新后的内容",
+    "userId": 1
+  }
+}</div>
+        </div>
+                </div>
+            </div>
+
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-DELETE">DELETE</span>
+                        <div>
+                            <div class="test-name">删除帖子</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/posts/1 | 状态码: 200 | 响应时间: 266.08ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "DELETE",
+  "URL": "https://jsonplaceholder.typicode.com/posts/1"
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 200,
+  "Response Time": "266.08ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:30 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "2",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "Cache-Control": "no-cache",
+    "etag": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\"",
+    "expires": "-1",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1777692210\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=tMQGF%2BaMSSuZNMwuNEw6OOSQBS51I9u43aWEbxYau1k%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1777692210\"",
+    "Server": "cloudflare",
+    "vary": "Origin, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "996",
+    "x-ratelimit-reset": "1777692246",
+    "cf-cache-status": "DYNAMIC",
+    "CF-RAY": "9f53e85c8e98a694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  }
+}</div>
+        </div>
+                </div>
+            </div>
+
+            <div class="test-item passed">
+                <div class="test-header">
+                    <div class="test-title">
+                        <span class="method-badge method-GET">GET</span>
+                        <div>
+                            <div class="test-name">测试响应时间</div>
+                            <div class="test-meta">https://jsonplaceholder.typicode.com/comments | 状态码: 200 | 响应时间: 246.16ms</div>
+                        </div>
+                    </div>
+                    <div class="test-status">
+                        <span class="status-badge success">通过</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="test-body">
+                    
+        <div class="section">
+            <h4>断言结果</h4>
+            <ul class="assertion-list">
+                
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>状态码校验: 通过</span>
+                </li>
+                <li class="assertion-item passed">
+                    <span class="icon passed">✓</span>
+                    <span>断言响应时间小于 10000ms: 通过</span>
+                </li>
+            </ul>
+        </div>
+                    
+        <div class="section">
+            <h4>请求信息</h4>
+            <div class="code-block">{
+  "Method": "GET",
+  "URL": "https://jsonplaceholder.typicode.com/comments",
+  "Params": {
+    "postId": "1"
+  }
+}</div>
+        </div>
+                    
+        <div class="section">
+            <h4>响应信息</h4>
+            <div class="code-block">{
+  "Status Code": 200,
+  "Response Time": "246.16ms",
+  "Headers": {
+    "Date": "Sat, 02 May 2026 03:23:30 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "657",
+    "Connection": "keep-alive",
+    "access-control-allow-credentials": "true",
+    "Cache-Control": "max-age=43200",
+    "Content-Encoding": "gzip",
+    "etag": "W/\"5e6-4bSPS5tq8F8ZDeFJULWh6upjp7U\"",
+    "expires": "-1",
+    "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+    "pragma": "no-cache",
+    "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=GPEG5C0v4isjcGdLeirm%2Bjfu8LuQyWbCmfljsq5DQ1M%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1775796173\"}],\"max_age\":3600}",
+    "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=GPEG5C0v4isjcGdLeirm%2Bjfu8LuQyWbCmfljsq5DQ1M%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1775796173\"",
+    "Server": "cloudflare",
+    "vary": "Origin, Accept-Encoding",
+    "via": "2.0 heroku-router",
+    "x-content-type-options": "nosniff",
+    "x-powered-by": "Express",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-remaining": "994",
+    "x-ratelimit-reset": "1775796189",
+    "Age": "11688",
+    "Accept-Ranges": "bytes",
+    "cf-cache-status": "HIT",
+    "CF-RAY": "9f53e85e2a76a694-ATL",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "Body": [
+    {
+      "postId": 1,
+      "id": 1,
+      "name": "id labore ex et quam laborum",
+      "email": "Eliseo@gardner.biz",
+      "body": "laudantium enim quasi est quidem magnam voluptate ipsam eos\ntempora quo necessitatibus\ndolor quam autem quasi\nreiciendis et nam sapiente accusantium"
+    },
+    {
+      "postId": 1,
+      "id": 2,
+      "name": "quo vero reiciendis velit similique earum",
+      "email": "Jayne_Kuhic@sydney.com",
+      "body": "est natus enim nihil est dolore omnis voluptatem numquam\net omnis occaecati quod ullam at\nvoluptatem error expedita pariatur\nnihil sint nostrum voluptatem reiciendis et"
+    },
+    {
+      "postId": 1,
+      "id": 3,
+      "name": "odio adipisci rerum aut animi",
+      "email": "Nikita@garfield.biz",
+      "body": "quia molestiae reprehenderit quasi aspernatur\naut expedita occaecati aliquam eveniet laudantium\nomnis quibusdam delectus saepe quia accusamus maiores nam est\ncum et ducimus et vero voluptates excepturi deleniti ratione"
+    },
+    {
+      "postId": 1,
+      "id": 4,
+      "name": "alias odio sit",
+      "email": "Lew@alysha.tv",
+      "body": "non et atque\noccaecati deserunt quas accusantium unde odit nobis qui voluptatem\nquia voluptas consequuntur itaque dolor\net qui rerum deleniti ut occaecati"
+    },
+    {
+      "postId": 1,
+      "id": 5,
+      "name": "vero eaque aliquid doloribus et culpa",
+      "email": "Hayden@althea.biz",
+      "body": "harum non quasi et ratione\ntempore iure ex voluptates in ratione\nharum architecto fugit inventore cupiditate\nvoluptates magni quo et"
+    }
+  ]
+}</div>
+        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.test-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const body = this.nextElementSibling;
+                const icon = this.querySelector('.toggle-icon');
+                body.classList.toggle('expanded');
+                icon.classList.toggle('rotated');
+            });
+        });
+    </script>
+</body>
+</html>

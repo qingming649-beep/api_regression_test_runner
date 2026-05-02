@@ -1,0 +1,92 @@
+{
+  "global": {
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "test_cases": [
+    {
+      "name": "应该通过的测试1",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/health",
+      "expected_status": 200,
+      "expected_fields": {
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "应该通过的测试2",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/1",
+      "expected_status": 200,
+      "expected_fields": {
+        "name": "Alice Chen"
+      }
+    },
+    {
+      "name": "状态码断言失败 - 期望200实际404",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/999",
+      "expected_status": 200
+    },
+    {
+      "name": "字段值断言失败 - 用户名错误",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/1",
+      "expected_status": 200,
+      "expected_fields": {
+        "name": "Wrong Name"
+      }
+    },
+    {
+      "name": "字段存在断言失败 - 不存在的字段",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/1",
+      "expected_status": 200,
+      "expected_fields": {
+        "non_existent_field": "$not_null"
+      }
+    },
+    {
+      "name": "类型断言失败 - 期望数组实际对象",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/1",
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "type",
+          "field": "",
+          "expected": "array"
+        }
+      ]
+    },
+    {
+      "name": "包含断言失败 - 字符串不包含",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/users/1",
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "contains",
+          "field": "name",
+          "expected": "XYZ123"
+        }
+      ]
+    },
+    {
+      "name": "响应时间断言失败 - 实际超过限制",
+      "method": "GET",
+      "url": "${MOCK_SERVER_URL}/delay",
+      "params": {
+        "ms": "500"
+      },
+      "expected_status": 200,
+      "assertions": [
+        {
+          "type": "response_time_less_than",
+          "expected": 10
+        }
+      ]
+    }
+  ]
+}
